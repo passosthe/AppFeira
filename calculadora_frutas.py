@@ -10,3 +10,24 @@ frutas = {
     'jaca': 5.80,
 }
 
+soma = 0
+while True:
+
+    try:
+        fruta_escolhida = input('Qual fruta você deseja? ').lower()
+        
+        if fruta_escolhida == '' : 
+            print('\n---- COMPRA FINALIZADA ----')
+            print(f'O valor total da compra é R$ ${soma:.2f}')
+            break
+
+        if fruta_escolhida in frutas:
+            valor = frutas[fruta_escolhida]
+            soma += valor
+            print(f'{fruta_escolhida.capitalize()} adicionada. Subtotal: R$ {soma:.2f} reais')
+        
+        else:
+            print(f'ERROR: Não temos a fruta "{fruta_escolhida.capitalize()}". Escolha outra.')
+    
+    except Exception as e:
+        print(f'Ocorreu um erro inesperado: {e}')
